@@ -568,6 +568,7 @@ let gameState = {
     isBraking: false,
     nitroFlameIntensity: 0,
     headlightsOn: true,
+    nitroDriving: false,
     environment: 'city',
     nextEnvChange: 20000,
     inTunnel: false,
@@ -2285,6 +2286,7 @@ function initGame() {
     gameState.isBraking = false;
     gameState.nitroFlameIntensity = 0;
     gameState.headlightsOn = true;
+    gameState.nitroDriving = false;
     
     cameraMode = 'tpp';
     camera.position.set(0, 5, 11);
@@ -2355,9 +2357,9 @@ function update(dt60, dt) {
     dt = dt || 1/60;
     
     const scoreMultiplier = 1 + upgrades.scoreMultiplier.level * upgrades.scoreMultiplier.effect;
-    const wHeld = KEYS['ArrowUp'] || KEYS['KeyW'];
+    const wHeld = KEYS['ArrowUp'] || KEYS['KeyW'] || gameState.nitroDriving;
     
-    const nitroActive = (KEYS['ShiftLeft'] || KEYS['ShiftRight'] || gameState.nitroActive) && wHeld && gameState.nitro > 0 && gameState.speed > 0.1;
+    const nitroActive = (KEYS['ShiftLeft'] || KEYS['ShiftRight'] || gameState.nitroActive) && wHeld && gameState.nitro > 0;
     
     // === INPUT ===
     gameState.isBraking = false;
@@ -3657,6 +3659,8 @@ if (brakeBtn) {
         haptic(10);
         brakeBtn.classList.add('active');
         KEYS['Space'] = true;
+        gameState.nitroActive = false;
+        gameState.nitroDriving = false;
     }, { passive: false });
     brakeBtn.addEventListener('touchend', (e) => {
         e.preventDefault();
@@ -3669,7 +3673,7 @@ if (brakeBtn) {
     });
 }
 
-// Nitro - hold to boost
+// Nitro - hold to boost + auto accelerate
 if (mobileNitroBtn) {
     mobileNitroBtn.addEventListener('touchstart', (e) => {
         e.preventDefault();
@@ -3677,15 +3681,18 @@ if (mobileNitroBtn) {
         haptic(15);
         mobileNitroBtn.classList.add('active');
         gameState.nitroActive = true;
+        gameState.nitroDriving = true;
     }, { passive: false });
     mobileNitroBtn.addEventListener('touchend', (e) => {
         e.preventDefault();
         mobileNitroBtn.classList.remove('active');
         gameState.nitroActive = false;
+        gameState.nitroDriving = false;
     }, { passive: false });
     mobileNitroBtn.addEventListener('touchcancel', () => {
         mobileNitroBtn.classList.remove('active');
         gameState.nitroActive = false;
+        gameState.nitroDriving = false;
     });
 }
 
