@@ -876,7 +876,7 @@ let fogDensity = 0;
 
 function createWeatherSystem() {
     // Rain particles
-    const rainCount = isMobile ? 150 : 400;
+    const rainCount = isMobile ? 80 : 400;
     rainGeometry = new THREE.BufferGeometry();
     const rainPositions = new Float32Array(rainCount * 3);
     const rainVelocities = new Float32Array(rainCount);
@@ -903,7 +903,7 @@ function createWeatherSystem() {
     scene.add(rainParticles);
     
     // Snow particles
-    const snowCount = isMobile ? 200 : 500;
+    const snowCount = isMobile ? 100 : 500;
     snowGeometry = new THREE.BufferGeometry();
     const snowPositions = new Float32Array(snowCount * 3);
     const snowVelocities = new Float32Array(snowCount);
@@ -1080,7 +1080,8 @@ function createRoad() {
             line.position.set(x, 0.02, 0);
             scene.add(line);
         } else {
-            for (let j = -ROAD_LENGTH; j < ROAD_LENGTH; j += 10) {
+            const lineStep = isMobile ? 20 : 10;
+            for (let j = -ROAD_LENGTH; j < ROAD_LENGTH; j += lineStep) {
                 const line = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 4), whiteMat);
                 line.rotation.x = -Math.PI / 2;
                 line.position.set(x, 0.02, j);
@@ -1304,39 +1305,39 @@ let roadTypeColors = {
 };
 
 function createEnvironment() {
-    const m = isMobile ? 0.5 : 1;
+    const m = isMobile ? 0.35 : 1;
     for (let i = 0; i < Math.floor(20 * m); i++) {
         createBuilding(-ROAD_LENGTH + i * 80);
         createBuilding(-ROAD_LENGTH + i * 80, true);
     }
     
-    for (let i = 0; i < Math.floor(35 * m); i++) {
+    for (let i = 0; i < Math.floor(30 * m); i++) {
         createTree(-ROAD_LENGTH + i * 45);
         createTree(-ROAD_LENGTH + i * 45, true);
     }
     
     // Pedestrian bridges
-    for (let i = 0; i < Math.floor(5 * m); i++) {
+    for (let i = 0; i < Math.floor(4 * m); i++) {
         createPedestrianBridge(-ROAD_LENGTH + i * 300 + 30);
     }
     
     // Street lights
-    for (let i = 0; i < Math.floor(25 * m); i++) {
+    for (let i = 0; i < Math.floor(20 * m); i++) {
         createStreetLight(-ROAD_LENGTH + i * 32);
     }
     
     // Billboards
-    for (let i = 0; i < Math.floor(8 * m); i++) {
+    for (let i = 0; i < Math.floor(6 * m); i++) {
         createBillboard(-ROAD_LENGTH + i * 250 + 10);
     }
     
     // Barriers
-    for (let i = 0; i < Math.floor(12 * m); i++) {
+    for (let i = 0; i < Math.floor(10 * m); i++) {
         createBarrier(-ROAD_LENGTH + i * 65);
     }
     
     // Small shops/kiosks
-    for (let i = 0; i < Math.floor(6 * m); i++) {
+    for (let i = 0; i < Math.floor(5 * m); i++) {
         createKiosk(-ROAD_LENGTH + i * 300 + 50);
     }
 }
@@ -2066,7 +2067,7 @@ function updateObstacles() {
     
     // Decrease cooldown
     if (obstacleCooldown > 0) {
-        obstacleCooldown -= 1/60;
+        obstacleCooldown -= dt;
     }
     
     for (let i = obstacles.length - 1; i >= 0; i--) {
@@ -2348,8 +2349,10 @@ function spawnTraffic() {
     }
 }
 
-function update() {
+function update(dt60, dt) {
     if (!gameRunning || gamePaused) return;
+    dt60 = dt60 || 1;
+    dt = dt || 1/60;
     
     const scoreMultiplier = 1 + upgrades.scoreMultiplier.level * upgrades.scoreMultiplier.effect;
     const wHeld = KEYS['ArrowUp'] || KEYS['KeyW'];
@@ -2494,7 +2497,7 @@ function update() {
     
     missionStats.distance = gameState.distance;
     missionStats.score = gameState.score;
-    missionStats.timeSurvived += 1 / 60;
+    missionStats.timeSurvived += dt;
     if (gameState.speed * 125 > missionStats.maxSpeedReached) {
         missionStats.maxSpeedReached = gameState.speed * 125;
     }
@@ -2567,7 +2570,7 @@ function update() {
     // === SHIELD POWERUPS ===
     spawnShieldPowerups();
     updateShieldPowerups();
-    updateShield(1/60);
+    updateShield(dt);
     
     // === OBSTACLES ===
     spawnObstacles();
@@ -2942,36 +2945,38 @@ function showMissionComplete(mission) {
 
 let demoMode = true;
 let demoTime = 0;
+let lastFrameTime = 0;
 
 function gameLoop(time) {
     requestAnimationFrame(gameLoop);
     
-    // FPS limiter - skip if too fast
-    if (time - lastTime < 16) return;
-    lastTime = time;
+    // Calculate delta time (capped at 50ms to avoid huge jumps)
+    const rawDelta = time - lastFrameTime;
+    if (rawDelta < (isMobile ? 20 : 16)) return;
+    lastFrameTime = time;
+    const dt = Math.min(rawDelta / 1000, 0.05);
+    const dt60 = dt * 60; // normalize to 60fps equivalent
     
     if (demoMode && !gameRunning) {
-        // Demo mode - animate camera slowly
         demoTime += 0.003;
         camera.position.x = Math.sin(demoTime) * 3;
         camera.position.y = 4 + Math.sin(demoTime * 0.5) * 0.5;
         camera.position.z = 10 + Math.cos(demoTime) * 2;
         camera.lookAt(0, 1, -20);
         
-        // Slowly move environment
         const demoMove = 0.02;
         roadLines.forEach(l => {
             l.mesh.position.z += demoMove;
             if (l.mesh.position.z > ROAD_LENGTH) l.mesh.position.z -= ROAD_LENGTH * 2;
         });
         
-        updateWeather(1/60);
+        updateWeather(dt);
         renderer.render(scene, camera);
         return;
     }
     
-    update();
-    updateWeather(1/60);
+    update(dt60, dt);
+    updateWeather(dt);
     updateCamera();
     updateHUD();
     checkMissions();
@@ -3006,7 +3011,7 @@ function gameLoop(time) {
     
     // Time Trial timer
     if (timeTrialMode && gameRunning && !gamePaused) {
-        timeTrialTimer -= 1/60;
+        timeTrialTimer -= dt;
         updateTimerDisplay();
         if (timeTrialTimer <= 0) {
             timeTrialTimer = 0;
@@ -3570,7 +3575,11 @@ const gasBtn = document.getElementById('gasBtn');
 const brakeBtn = document.getElementById('brakeBtn');
 const mobileNitroBtn = document.getElementById('mobileNitroBtn');
 
-// Steering - continuous press support
+function haptic(ms) {
+    if (navigator.vibrate) navigator.vibrate(ms || 15);
+}
+
+// Steering - fast repeat with active class
 let leftInterval = null;
 let rightInterval = null;
 
@@ -3578,32 +3587,46 @@ if (leftBtn) {
     leftBtn.addEventListener('touchstart', (e) => {
         e.preventDefault();
         e.stopPropagation();
+        haptic(10);
+        leftBtn.classList.add('active');
         if (gameState.targetLane > 0) gameState.targetLane--;
+        clearInterval(leftInterval);
         leftInterval = setInterval(() => {
             if (gameState.targetLane > 0) gameState.targetLane--;
-        }, 200);
-    });
+        }, 100);
+    }, { passive: false });
     leftBtn.addEventListener('touchend', (e) => {
         e.preventDefault();
+        leftBtn.classList.remove('active');
+        clearInterval(leftInterval);
+    }, { passive: false });
+    leftBtn.addEventListener('touchcancel', () => {
+        leftBtn.classList.remove('active');
         clearInterval(leftInterval);
     });
-    leftBtn.addEventListener('touchcancel', () => clearInterval(leftInterval));
 }
 
 if (rightBtn) {
     rightBtn.addEventListener('touchstart', (e) => {
         e.preventDefault();
         e.stopPropagation();
+        haptic(10);
+        rightBtn.classList.add('active');
         if (gameState.targetLane < LANE_COUNT - 1) gameState.targetLane++;
+        clearInterval(rightInterval);
         rightInterval = setInterval(() => {
             if (gameState.targetLane < LANE_COUNT - 1) gameState.targetLane++;
-        }, 200);
-    });
+        }, 100);
+    }, { passive: false });
     rightBtn.addEventListener('touchend', (e) => {
         e.preventDefault();
+        rightBtn.classList.remove('active');
+        clearInterval(rightInterval);
+    }, { passive: false });
+    rightBtn.addEventListener('touchcancel', () => {
+        rightBtn.classList.remove('active');
         clearInterval(rightInterval);
     });
-    rightBtn.addEventListener('touchcancel', () => clearInterval(rightInterval));
 }
 
 // Gas - hold to accelerate
@@ -3611,17 +3634,18 @@ if (gasBtn) {
     gasBtn.addEventListener('touchstart', (e) => {
         e.preventDefault();
         e.stopPropagation();
+        haptic(10);
+        gasBtn.classList.add('active');
         KEYS['KeyW'] = true;
-        gasBtn.style.background = 'rgba(0, 255, 136, 0.5)';
-    });
+    }, { passive: false });
     gasBtn.addEventListener('touchend', (e) => {
         e.preventDefault();
+        gasBtn.classList.remove('active');
         KEYS['KeyW'] = false;
-        gasBtn.style.background = '';
-    });
+    }, { passive: false });
     gasBtn.addEventListener('touchcancel', () => {
+        gasBtn.classList.remove('active');
         KEYS['KeyW'] = false;
-        gasBtn.style.background = '';
     });
 }
 
@@ -3630,36 +3654,38 @@ if (brakeBtn) {
     brakeBtn.addEventListener('touchstart', (e) => {
         e.preventDefault();
         e.stopPropagation();
+        haptic(10);
+        brakeBtn.classList.add('active');
         KEYS['Space'] = true;
-        brakeBtn.style.background = 'rgba(255, 0, 68, 0.5)';
-    });
+    }, { passive: false });
     brakeBtn.addEventListener('touchend', (e) => {
         e.preventDefault();
+        brakeBtn.classList.remove('active');
         KEYS['Space'] = false;
-        brakeBtn.style.background = '';
-    });
+    }, { passive: false });
     brakeBtn.addEventListener('touchcancel', () => {
+        brakeBtn.classList.remove('active');
         KEYS['Space'] = false;
-        brakeBtn.style.background = '';
     });
 }
 
-// Nitro - hold to boost (W must be held)
+// Nitro - hold to boost
 if (mobileNitroBtn) {
     mobileNitroBtn.addEventListener('touchstart', (e) => {
         e.preventDefault();
         e.stopPropagation();
+        haptic(15);
+        mobileNitroBtn.classList.add('active');
         gameState.nitroActive = true;
-        mobileNitroBtn.style.background = 'rgba(255, 102, 0, 0.6)';
-    });
+    }, { passive: false });
     mobileNitroBtn.addEventListener('touchend', (e) => {
         e.preventDefault();
+        mobileNitroBtn.classList.remove('active');
         gameState.nitroActive = false;
-        mobileNitroBtn.style.background = '';
-    });
+    }, { passive: false });
     mobileNitroBtn.addEventListener('touchcancel', () => {
+        mobileNitroBtn.classList.remove('active');
         gameState.nitroActive = false;
-        mobileNitroBtn.style.background = '';
     });
 }
 

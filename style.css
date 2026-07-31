@@ -10,8 +10,11 @@ body {
     overflow: hidden;
     background: #000;
     font-family: 'Rajdhani', sans-serif;
-    touch-action: none;
+    touch-action: manipulation;
     user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
 }
 
 #gameContainer {
@@ -674,111 +677,117 @@ kbd {
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 100%;
+    height: 200px;
     pointer-events: none;
     z-index: 60;
 }
 
 .mobile-left {
     position: absolute;
-    bottom: 30px;
-    left: 20px;
+    bottom: 20px;
+    left: 15px;
     display: flex;
-    gap: 15px;
+    gap: 10px;
     pointer-events: auto;
 }
 
 .mobile-right {
     position: absolute;
-    bottom: 30px;
-    right: 20px;
+    bottom: 20px;
+    right: 15px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
     align-items: flex-end;
     pointer-events: auto;
 }
 
 .mobile-pedals-row {
     display: flex;
-    gap: 10px;
+    gap: 8px;
 }
 
 .steer-btn {
-    width: 80px;
-    height: 80px;
-    background: rgba(255, 255, 255, 0.12);
-    border: 2px solid rgba(255, 255, 255, 0.25);
+    width: 72px;
+    height: 72px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.3);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.8em;
+    font-size: 1.6em;
     color: #fff;
     pointer-events: auto;
-    transition: all 0.1s ease;
+    transition: background 0.05s, transform 0.05s;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
 }
 
-.steer-btn:active {
-    background: rgba(0, 255, 255, 0.35);
+.steer-btn:active, .steer-btn.active {
+    background: rgba(0, 255, 255, 0.4);
     border-color: #00ffff;
-    transform: scale(0.92);
+    transform: scale(0.9);
 }
 
 .pedal {
-    width: 95px;
-    height: 60px;
+    width: 85px;
+    height: 55px;
     border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
     font-family: 'Orbitron', sans-serif;
-    font-size: 0.7em;
+    font-size: 0.65em;
     font-weight: 700;
     letter-spacing: 1px;
     pointer-events: auto;
-    transition: all 0.1s ease;
+    transition: background 0.05s, transform 0.05s;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
 }
 
 .pedal-gas {
-    background: rgba(0, 255, 136, 0.25);
-    border: 2px solid rgba(0, 255, 136, 0.6);
+    background: rgba(0, 255, 136, 0.3);
+    border: 2px solid rgba(0, 255, 136, 0.7);
     color: #00ff88;
 }
 
-.pedal-gas:active {
-    background: rgba(0, 255, 136, 0.5);
-    transform: scale(0.95);
+.pedal-gas:active, .pedal-gas.active {
+    background: rgba(0, 255, 136, 0.6);
+    transform: scale(0.92);
 }
 
 .pedal-brake {
-    background: rgba(255, 0, 68, 0.25);
-    border: 2px solid rgba(255, 0, 68, 0.6);
+    background: rgba(255, 0, 68, 0.3);
+    border: 2px solid rgba(255, 0, 68, 0.7);
     color: #ff0044;
 }
 
-.pedal-brake:active {
-    background: rgba(255, 0, 68, 0.5);
-    transform: scale(0.95);
+.pedal-brake:active, .pedal-brake.active {
+    background: rgba(255, 0, 68, 0.6);
+    transform: scale(0.92);
 }
 
 .mobile-nitro {
-    width: 100px;
-    height: 50px;
-    border-radius: 25px;
+    width: 90px;
+    height: 44px;
+    border-radius: 22px;
     background: rgba(255, 102, 0, 0.3);
-    border: 2px solid rgba(255, 102, 0, 0.6);
+    border: 2px solid rgba(255, 102, 0, 0.7);
     color: #ff6600;
     font-family: 'Orbitron', sans-serif;
-    font-size: 0.65em;
+    font-size: 0.6em;
     font-weight: 700;
     pointer-events: auto;
-    transition: all 0.1s ease;
+    transition: background 0.05s, transform 0.05s;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
 }
 
-.mobile-nitro:active {
+.mobile-nitro:active, .mobile-nitro.active {
     background: rgba(255, 102, 0, 0.6);
-    transform: scale(0.95);
+    transform: scale(0.92);
 }
 
 .mobile-pause-btn {
@@ -1593,8 +1602,9 @@ kbd {
     }
     
     .hud-top {
-        padding: 5px;
-        gap: 4px;
+        padding: 5px 8px;
+        gap: 3px;
+        padding-top: max(5px, env(safe-area-inset-top));
     }
     
     .hud-panel {
@@ -1613,60 +1623,74 @@ kbd {
         font-size: 1.2em;
     }
     
+    .speedo-container {
+        bottom: max(10px, env(safe-area-inset-bottom));
+    }
+    
     .speedo-ring {
-        width: 110px;
-        height: 65px;
+        width: 100px;
+        height: 60px;
     }
     
     .speed-number {
-        font-size: 1.8em;
+        font-size: 1.6em;
     }
     
     .gear-rpm-container {
-        gap: 8px;
+        gap: 6px;
     }
     
     .rpm-bar-bg {
-        width: 50px;
+        width: 45px;
+    }
+    
+    .nitro-container {
+        left: 10px;
+        bottom: max(80px, calc(60px + env(safe-area-inset-bottom)));
     }
     
     .nitro-bar {
-        width: 80px;
+        width: 70px;
         height: 10px;
     }
     
+    .indicators-right {
+        right: 10px;
+        bottom: max(80px, calc(60px + env(safe-area-inset-bottom)));
+    }
+    
     .steer-btn {
-        width: 55px;
-        height: 55px;
-        font-size: 1.2em;
-        border-width: 1px;
+        width: 60px;
+        height: 60px;
+        font-size: 1.3em;
+        border-width: 2px;
     }
     
     .pedal {
-        width: 65px;
-        height: 42px;
+        width: 70px;
+        height: 45px;
         border-radius: 8px;
-        font-size: 9px !important;
+        font-size: 0.55em;
         letter-spacing: 0px;
-        border-width: 1px;
+        border-width: 2px;
     }
     
     .mobile-nitro {
-        width: 70px;
-        height: 35px;
+        width: 75px;
+        height: 36px;
         border-radius: 18px;
-        font-size: 8px !important;
-        border-width: 1px;
+        font-size: 0.5em;
+        border-width: 2px;
     }
     
     .mobile-left {
-        bottom: 15px;
+        bottom: max(15px, env(safe-area-inset-bottom));
         left: 10px;
         gap: 8px;
     }
     
     .mobile-right {
-        bottom: 15px;
+        bottom: max(15px, env(safe-area-inset-bottom));
         right: 10px;
         gap: 6px;
     }
@@ -1675,16 +1699,20 @@ kbd {
         gap: 6px;
     }
     
-    .mobile-pause-btn {
-        top: 8px;
-        right: 40px;
-        width: 32px;
-        height: 32px;
-        font-size: 0.8em;
+    .volume-btn {
+        top: max(10px, env(safe-area-inset-top));
+        right: 10px;
+        width: 35px;
+        height: 35px;
+        font-size: 1.1em;
     }
     
-    .nitro-container {
-        padding: 4px 8px;
+    .hud-pause-btn {
+        top: max(10px, env(safe-area-inset-top));
+        right: 50px;
+        width: 35px;
+        height: 35px;
+        font-size: 1.1em;
     }
     
     .nitro-label {
@@ -1693,11 +1721,6 @@ kbd {
     
     .nitro-hint {
         font-size: 0.4em;
-    }
-    
-    .weather-notification {
-        font-size: 0.5em;
-        padding: 4px 10px;
     }
     
     .mission-complete-popup {
@@ -1724,25 +1747,29 @@ kbd {
 }
 
 @media (max-width: 480px) {
+    .hud-top {
+        padding: 3px 5px;
+    }
+    
     .hud-panel {
-        padding: 2px 5px;
+        padding: 2px 4px;
     }
     
     .panel-label {
-        font-size: 0.35em;
+        font-size: 0.32em;
     }
     
     .panel-value {
-        font-size: 0.85em;
+        font-size: 0.8em;
     }
     
     .speedo-ring {
-        width: 90px;
-        height: 55px;
+        width: 80px;
+        height: 48px;
     }
     
     .speed-number {
-        font-size: 1.5em;
+        font-size: 1.3em;
     }
     
     .gear-display {
@@ -1750,21 +1777,26 @@ kbd {
     }
     
     .steer-btn {
-        width: 48px;
-        height: 48px;
-        font-size: 1em;
+        width: 52px;
+        height: 52px;
+        font-size: 1.1em;
     }
     
     .pedal {
-        width: 55px;
-        height: 36px;
-        font-size: 8px !important;
+        width: 58px;
+        height: 38px;
+        font-size: 0.5em !important;
     }
     
     .mobile-nitro {
-        width: 60px;
-        height: 30px;
-        font-size: 7px !important;
+        width: 62px;
+        height: 32px;
+        font-size: 0.45em !important;
+    }
+    
+    .nitro-bar {
+        width: 55px;
+        height: 8px;
     }
 }
 
@@ -1890,63 +1922,78 @@ kbd {
 /* ============ MOBILE RESPONSIVE ============ */
 @media (max-width: 768px) and (orientation: landscape) {
     .hud-top {
-        padding: 8px 10px;
-    }
-    
-    .hud-panel {
         padding: 5px 10px;
     }
     
+    .hud-panel {
+        padding: 3px 8px;
+    }
+    
     .panel-label {
-        font-size: 0.45em;
+        font-size: 0.38em;
     }
     
     .panel-value {
-        font-size: 1.2em;
-    }
-    
-    .panel-value.large {
-        font-size: 1.5em;
-    }
-    
-    .speedometer {
-        width: 140px;
-        height: 80px;
-    }
-    
-    .speed-number {
-        font-size: 1.8em;
-    }
-    
-    .nitro-container {
-        width: 100px;
-    }
-    
-    .indicators-right {
-        bottom: 80px;
-        right: 10px;
-    }
-    
-    .mission-tracker {
-        right: 10px;
-        bottom: 140px;
-        max-width: 150px;
-    }
-    
-    .mobile-pause-btn {
-        top: 10px;
-        right: 55px;
-        width: 40px;
-        height: 40px;
         font-size: 1em;
     }
     
+    .panel-value.large {
+        font-size: 1.2em;
+    }
+    
+    .speedo-ring {
+        width: 90px;
+        height: 55px;
+    }
+    
+    .speed-number {
+        font-size: 1.5em;
+    }
+    
+    .nitro-container {
+        left: 8px;
+        bottom: max(50px, env(safe-area-inset-bottom));
+    }
+    
+    .indicators-right {
+        bottom: max(50px, env(safe-area-inset-bottom));
+        right: 8px;
+    }
+    
+    .mission-tracker {
+        right: 8px;
+        bottom: max(100px, calc(50px + env(safe-area-inset-bottom)));
+        max-width: 140px;
+    }
+    
+    .mobile-left {
+        bottom: max(8px, env(safe-area-inset-bottom));
+        left: 8px;
+    }
+    
+    .mobile-right {
+        bottom: max(8px, env(safe-area-inset-bottom));
+        right: 8px;
+    }
+    
+    .speedo-container {
+        bottom: max(5px, env(safe-area-inset-bottom));
+    }
+    
     .volume-btn {
-        top: 10px;
-        right: 10px;
-        width: 35px;
-        height: 35px;
-        font-size: 1.1em;
+        top: max(5px, env(safe-area-inset-top));
+        right: 8px;
+        width: 30px;
+        height: 30px;
+        font-size: 0.9em;
+    }
+    
+    .hud-pause-btn {
+        top: max(5px, env(safe-area-inset-top));
+        right: 42px;
+        width: 30px;
+        height: 30px;
+        font-size: 0.9em;
     }
 }
 
