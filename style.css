@@ -94,7 +94,7 @@ body {
 
 .logo h1 {
     font-family: 'Orbitron', sans-serif;
-    font-size: 3.2em;
+    font-size: clamp(1.6em, 3.5vmin, 3.2em);
     font-weight: 900;
     color: #fff;
     line-height: 1;
@@ -129,11 +129,11 @@ body {
     align-items: center;
     justify-content: center;
     gap: 10px;
-    padding: 12px 24px;
+    padding: clamp(6px, 1.5vmin, 12px) clamp(12px, 3vmin, 24px);
     border: none;
-    border-radius: 6px;
+    border-radius: clamp(3px, 0.6vmin, 6px);
     font-family: 'Orbitron', sans-serif;
-    font-size: 0.85em;
+    font-size: clamp(0.45em, 1.5vmin, 0.85em);
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -377,8 +377,8 @@ kbd {
 
 .speedo-ring {
     position: relative;
-    width: 180px;
-    height: 100px;
+    width: clamp(80px, 18vmin, 180px);
+    height: clamp(45px, 10vmin, 100px);
 }
 
 .speed-gauge {
@@ -396,7 +396,7 @@ kbd {
 
 .speed-number {
     font-family: 'Teko', sans-serif;
-    font-size: 3em;
+    font-size: clamp(1.5em, 3vmin, 3em);
     font-weight: 600;
     color: #fff;
     line-height: 1;
@@ -406,7 +406,7 @@ kbd {
 .speed-unit {
     display: block;
     font-family: 'Orbitron', sans-serif;
-    font-size: 0.6em;
+    font-size: clamp(0.3em, 0.6vmin, 0.6em);
     color: #666;
     letter-spacing: 2px;
 }
@@ -436,7 +436,7 @@ kbd {
 
 .gear-number {
     font-family: 'Teko', sans-serif;
-    font-size: 2em;
+    font-size: clamp(1em, 2vmin, 2em);
     font-weight: 600;
     color: #00ffff;
     line-height: 1;
@@ -499,8 +499,8 @@ kbd {
 }
 
 .nitro-bar {
-    width: 140px;
-    height: 18px;
+    width: clamp(70px, 14vmin, 140px);
+    height: clamp(9px, 1.8vmin, 18px);
     background: rgba(0, 0, 0, 0.85);
     border: 2px solid #ff6600;
     border-radius: 3px;
@@ -809,7 +809,7 @@ kbd {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.95);
+    background: #030308;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1565,22 +1565,37 @@ kbd {
 }
 
 /* ============ RESPONSIVE ============ */
+/* All sizes use clamp() with vmin so they scale on every screen */
+
+/* Menu responsive */
 @media (max-width: 768px) {
     .menu-content {
-        padding: 15px 20px;
+        padding: clamp(8px, 2vw, 20px) clamp(10px, 3vw, 30px);
+    }
+    
+    .logo-badge {
+        font-size: clamp(0.4em, 1.5vmin, 0.9em);
+        padding: clamp(2px, 0.4vmin, 4px) clamp(6px, 1.2vmin, 12px);
+        margin-bottom: clamp(2px, 0.5vmin, 6px);
     }
     
     .logo h1 {
-        font-size: 2.2em;
+        font-size: clamp(1.2em, 5vmin, 3.2em);
     }
     
     .logo {
-        margin-bottom: 10px;
+        margin-bottom: clamp(5px, 1.5vmin, 15px);
+    }
+    
+    .logo-line {
+        width: clamp(30px, 8vmin, 80px);
+        height: clamp(1px, 0.3vmin, 3px);
+        margin: clamp(3px, 0.8vmin, 8px) auto;
     }
     
     .subtitle {
-        font-size: 0.6em;
-        letter-spacing: 3px;
+        font-size: clamp(0.35em, 1.2vmin, 0.75em);
+        letter-spacing: clamp(2px, 0.6vmin, 6px);
     }
     
     .controls-hint {
@@ -1588,263 +1603,326 @@ kbd {
     }
     
     .menu-buttons {
-        gap: 5px;
-        margin-bottom: 8px;
+        gap: clamp(3px, 0.6vmin, 6px);
+        margin-bottom: clamp(4px, 1vmin, 12px);
     }
     
     .btn-primary, .btn-secondary {
-        padding: 10px 20px;
-        font-size: 0.75em;
+        padding: clamp(6px, 1.5vmin, 12px) clamp(12px, 3vmin, 24px);
+        font-size: clamp(0.45em, 1.5vmin, 0.85em);
+        gap: clamp(4px, 1vmin, 10px);
+        border-radius: clamp(3px, 0.6vmin, 6px);
     }
     
+    .menu h2 {
+        font-size: clamp(0.8em, 2.5vmin, 1.5em);
+        margin-bottom: clamp(3px, 0.8vmin, 8px);
+    }
+    
+    .setting-item {
+        padding: clamp(4px, 1vmin, 12px) clamp(6px, 1.5vmin, 15px);
+        margin-bottom: clamp(3px, 0.6vmin, 8px);
+    }
+    
+    .setting-label {
+        font-size: clamp(0.5em, 1.5vmin, 0.95em);
+    }
+    
+    .setting-slider {
+        width: clamp(60px, 15vmin, 120px);
+        height: clamp(3px, 0.5vmin, 6px);
+    }
+    
+    .setting-slider::-webkit-slider-thumb {
+        width: clamp(8px, 2vmin, 16px);
+        height: clamp(8px, 2vmin, 16px);
+    }
+    
+    .toggle-switch {
+        width: clamp(22px, 5vmin, 44px);
+        height: clamp(12px, 2.8vmin, 24px);
+    }
+    
+    .toggle-slider {
+        height: clamp(12px, 2.8vmin, 24px);
+    }
+    
+    .btn-back {
+        padding: clamp(4px, 1vmin, 8px) clamp(10px, 2.5vmin, 20px);
+        font-size: clamp(0.4em, 1.2vmin, 0.7em);
+    }
+    
+    .garage-grid {
+        max-height: clamp(120px, 35vmin, 450px);
+    }
+    
+    .garage-car-item {
+        padding: clamp(6px, 1.5vmin, 15px);
+        margin: clamp(3px, 0.6vmin, 8px) 0;
+    }
+    
+    .garage-car-name {
+        font-size: clamp(0.6em, 1.8vmin, 1.1em);
+    }
+    
+    .mode-card {
+        padding: clamp(8px, 2vmin, 15px);
+    }
+    
+    .mode-card-icon {
+        font-size: clamp(1em, 3vmin, 2em);
+    }
+    
+    .mode-card-title {
+        font-size: clamp(0.5em, 1.5vmin, 0.8em);
+    }
+    
+    .mode-card-desc {
+        font-size: clamp(0.4em, 1.2vmin, 0.75em);
+    }
+    
+    .coins-display {
+        font-size: clamp(0.8em, 2.5vmin, 1.4em);
+        margin-bottom: clamp(4px, 1vmin, 10px);
+    }
+    
+    .gameover-content {
+        padding: clamp(10px, 3vmin, 30px);
+        max-width: clamp(250px, 60vmin, 420px);
+    }
+    
+    .gameover-icon {
+        font-size: clamp(1.5em, 4vmin, 3em);
+        margin-bottom: clamp(3px, 0.8vmin, 10px);
+    }
+    
+    .gameover-stats {
+        padding: clamp(6px, 1.5vmin, 15px);
+        margin-bottom: clamp(6px, 1.5vmin, 15px);
+    }
+    
+    .stat-label {
+        font-size: clamp(0.5em, 1.5vmin, 0.8em);
+    }
+    
+    .stat-value {
+        font-size: clamp(0.8em, 2.5vmin, 1.3em);
+    }
+    
+    .upgrade-item {
+        padding: clamp(4px, 1vmin, 10px) clamp(6px, 1.5vmin, 12px);
+        margin-bottom: clamp(3px, 0.6vmin, 8px);
+    }
+
+    /* HUD responsive */
     .hud-top {
-        padding: 5px 8px;
-        gap: 3px;
-        padding-top: max(5px, env(safe-area-inset-top));
+        padding: clamp(3px, 0.8vmin, 8px) clamp(4px, 1vmin, 8px);
+        gap: clamp(2px, 0.4vmin, 3px);
+        padding-top: max(clamp(3px, 0.8vmin, 5px), env(safe-area-inset-top));
     }
     
     .hud-panel {
-        padding: 3px 6px;
+        padding: clamp(2px, 0.5vmin, 3px) clamp(3px, 0.8vmin, 6px);
     }
     
     .panel-label {
-        font-size: 0.4em;
+        font-size: clamp(0.2em, 0.8vmin, 0.4em);
     }
     
     .panel-value {
-        font-size: 1em;
+        font-size: clamp(0.5em, 1.8vmin, 1em);
     }
     
     .panel-value.large {
-        font-size: 1.2em;
+        font-size: clamp(0.6em, 2.2vmin, 1.2em);
     }
     
+    /* Speedometer - responsive with vmin */
     .speedo-container {
         position: fixed;
-        bottom: max(10px, env(safe-area-inset-bottom));
-        right: 10px;
+        top: max(clamp(20px, 5vmin, 40px), calc(clamp(5px, 1.5vmin, 10px) + env(safe-area-inset-top)));
+        right: clamp(4px, 1vmin, 8px);
         left: auto;
+        bottom: auto;
         transform: none;
         flex-direction: row;
         align-items: center;
-        gap: 6px;
-        background: rgba(0, 0, 0, 0.6);
-        padding: 6px 10px;
-        border-radius: 8px;
-        border: 1px solid rgba(0, 255, 136, 0.15);
-        backdrop-filter: blur(4px);
+        gap: clamp(1px, 0.3vmin, 3px);
+        background: rgba(0, 0, 0, 0.45);
+        padding: clamp(2px, 0.4vmin, 3px) clamp(3px, 0.8vmin, 6px);
+        border-radius: clamp(3px, 0.6vmin, 6px);
+        border: 1px solid rgba(0, 255, 136, 0.1);
     }
     
     .speedo-ring {
-        width: 60px;
-        height: 36px;
+        width: clamp(20px, 6vmin, 44px);
+        height: clamp(12px, 3.5vmin, 24px);
     }
     
     .speed-display {
-        bottom: 2px;
+        bottom: 0;
+        position: static;
+        transform: none;
     }
     
     .speed-number {
-        font-size: 1.4em;
+        font-size: clamp(0.6em, 2vmin, 1.1em);
     }
     
     .speed-unit {
-        font-size: 0.45em;
+        font-size: clamp(0.25em, 0.8vmin, 0.35em);
     }
     
     .gear-rpm-container {
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-    }
-    
-    .gear-display {
-        padding: 2px 8px;
-    }
-    
-    .gear-label {
-        font-size: 0.35em;
-    }
-    
-    .gear-number {
-        font-size: 1.2em;
-    }
-    
-    .rpm-container {
-        gap: 4px;
-    }
-    
-    .rpm-label {
-        font-size: 0.35em;
-    }
-    
-    .rpm-bar-bg {
-        width: 40px;
-        height: 5px;
+        display: none;
     }
     
     .nitro-container {
-        left: 10px;
-        bottom: max(80px, calc(60px + env(safe-area-inset-bottom)));
+        left: clamp(5px, 1.5vmin, 10px);
+        bottom: max(clamp(50px, 15vmin, 80px), calc(clamp(30px, 8vmin, 60px) + env(safe-area-inset-bottom)));
     }
     
     .nitro-bar {
-        width: 70px;
-        height: 10px;
-    }
-    
-    .indicators-right {
-        right: 10px;
-        bottom: max(80px, calc(60px + env(safe-area-inset-bottom)));
-    }
-    
-    .steer-btn {
-        width: 60px;
-        height: 60px;
-        font-size: 1.3em;
-        border-width: 2px;
-    }
-    
-    .pedal {
-        width: 52px;
-        height: 40px;
-        border-radius: 8px;
-        font-size: 1em;
-        border-width: 2px;
-    }
-    
-    .mobile-nitro {
-        width: 48px;
-        height: 34px;
-        border-radius: 17px;
-        font-size: 0.9em;
-        border-width: 2px;
-    }
-    
-    .mobile-left {
-        bottom: max(15px, env(safe-area-inset-bottom));
-        left: 10px;
-        gap: 8px;
-    }
-    
-    .mobile-right {
-        bottom: max(15px, env(safe-area-inset-bottom));
-        right: 10px;
-        gap: 6px;
-    }
-    
-    .mobile-pedals-row {
-        gap: 6px;
-    }
-    
-    .volume-btn {
-        top: max(10px, env(safe-area-inset-top));
-        right: 10px;
-        width: 35px;
-        height: 35px;
-        font-size: 1.1em;
-    }
-    
-    .hud-pause-btn {
-        top: max(10px, env(safe-area-inset-top));
-        right: 50px;
-        width: 35px;
-        height: 35px;
-        font-size: 1.1em;
+        width: clamp(35px, 10vmin, 70px);
+        height: clamp(5px, 1.5vmin, 10px);
     }
     
     .nitro-label {
-        font-size: 0.5em;
+        font-size: clamp(0.3em, 1vmin, 0.5em);
     }
     
     .nitro-hint {
-        font-size: 0.4em;
+        font-size: clamp(0.2em, 0.7vmin, 0.4em);
+    }
+    
+    .indicators-right {
+        right: clamp(5px, 1.5vmin, 10px);
+        bottom: max(clamp(50px, 15vmin, 80px), calc(clamp(30px, 8vmin, 60px) + env(safe-area-inset-bottom)));
+    }
+    
+    .weather-badge {
+        font-size: clamp(0.3em, 1vmin, 0.5em);
+        padding: clamp(2px, 0.5vmin, 4px) clamp(4px, 1vmin, 8px);
+    }
+    
+    .status-indicator {
+        font-size: clamp(0.25em, 0.9vmin, 0.45em);
+        padding: clamp(1px, 0.4vmin, 2px) clamp(3px, 0.8vmin, 6px);
+    }
+    
+    .steer-btn {
+        width: clamp(32px, 10vmin, 60px);
+        height: clamp(32px, 10vmin, 60px);
+        font-size: clamp(0.7em, 2.2vmin, 1.3em);
+        border-width: clamp(1px, 0.2vmin, 2px);
+    }
+    
+    .pedal {
+        width: clamp(28px, 8vmin, 52px);
+        height: clamp(22px, 6vmin, 40px);
+        border-radius: clamp(4px, 1vmin, 8px);
+        font-size: clamp(0.5em, 1.8vmin, 1em);
+        border-width: clamp(1px, 0.2vmin, 2px);
+    }
+    
+    .mobile-nitro {
+        width: clamp(26px, 7vmin, 48px);
+        height: clamp(18px, 5vmin, 34px);
+        border-radius: clamp(9px, 2.5vmin, 17px);
+        font-size: clamp(0.5em, 1.5vmin, 0.9em);
+        border-width: clamp(1px, 0.2vmin, 2px);
+    }
+    
+    .mobile-left {
+        bottom: max(clamp(8px, 2vmin, 15px), env(safe-area-inset-bottom));
+        left: clamp(5px, 1.5vmin, 10px);
+        gap: clamp(4px, 1vmin, 8px);
+    }
+    
+    .mobile-right {
+        bottom: max(clamp(8px, 2vmin, 15px), env(safe-area-inset-bottom));
+        right: clamp(5px, 1.5vmin, 10px);
+        gap: clamp(3px, 0.8vmin, 6px);
+    }
+    
+    .mobile-pedals-row {
+        gap: clamp(3px, 0.8vmin, 6px);
+    }
+    
+    .volume-btn {
+        top: max(clamp(5px, 1.5vmin, 10px), env(safe-area-inset-top));
+        right: clamp(5px, 1.5vmin, 10px);
+        width: clamp(18px, 5vmin, 35px);
+        height: clamp(18px, 5vmin, 35px);
+        font-size: clamp(0.6em, 1.8vmin, 1.1em);
+    }
+    
+    .hud-pause-btn {
+        top: max(clamp(5px, 1.5vmin, 10px), env(safe-area-inset-top));
+        right: clamp(25px, 7vmin, 50px);
+        width: clamp(18px, 5vmin, 35px);
+        height: clamp(18px, 5vmin, 35px);
+        font-size: clamp(0.6em, 1.8vmin, 1.1em);
+    }
+    
+    .mission-tracker {
+        max-width: clamp(60px, 18vmin, 140px);
+        padding: clamp(3px, 0.8vmin, 6px);
+    }
+    
+    .mission-header {
+        font-size: clamp(0.3em, 1vmin, 0.45em);
+    }
+    
+    .mission-info {
+        font-size: clamp(0.35em, 1.2vmin, 0.65em);
     }
     
     .mission-complete-popup {
         top: 5% !important;
-        padding: 4px 10px !important;
-        max-width: 140px !important;
+        padding: clamp(2px, 0.5vmin, 4px) clamp(5px, 1.5vmin, 10px) !important;
+        max-width: clamp(70px, 20vmin, 140px) !important;
     }
     
-    .mission-complete-icon {
-        font-size: 10px !important;
-    }
+    .mission-complete-icon { font-size: clamp(5px, 1.5vmin, 10px) !important; }
+    .mission-complete-title { font-size: clamp(4px, 1vmin, 7px) !important; }
+    .mission-complete-name { font-size: clamp(3px, 0.9vmin, 6px) !important; }
+    .mission-complete-reward { font-size: clamp(5px, 1.5vmin, 9px) !important; }
     
-    .mission-complete-title {
-        font-size: 7px !important;
-    }
-    
-    .mission-complete-name {
-        font-size: 6px !important;
-    }
-    
-    .mission-complete-reward {
-        font-size: 9px !important;
+    .drift-indicator, .combo-indicator {
+        padding: clamp(3px, 0.8vmin, 6px) clamp(6px, 1.8vmin, 12px);
+        font-size: clamp(0.4em, 1.2vmin, 0.7em);
     }
 }
 
 @media (max-width: 480px) {
-    .hud-top {
-        padding: 3px 5px;
-    }
-    
-    .hud-panel {
-        padding: 2px 4px;
-    }
-    
-    .panel-label {
-        font-size: 0.32em;
-    }
-    
     .panel-value {
-        font-size: 0.8em;
-    }
-    
-    .speedo-container {
-        padding: 4px 8px;
-        gap: 4px;
+        font-size: clamp(0.4em, 1.5vmin, 0.8em);
     }
     
     .speedo-ring {
-        width: 48px;
-        height: 30px;
-    }
-    
-    .speed-number {
-        font-size: 1.1em;
-    }
-    
-    .gear-display {
-        display: none;
-    }
-    
-    .rpm-container {
-        display: none;
+        width: clamp(18px, 5.5vmin, 36px);
+        height: clamp(10px, 3vmin, 20px);
     }
     
     .steer-btn {
-        width: 52px;
-        height: 52px;
-        font-size: 1.1em;
+        width: clamp(28px, 9vmin, 52px);
+        height: clamp(28px, 9vmin, 52px);
     }
     
     .pedal {
-        width: 46px;
-        height: 36px;
-        font-size: 0.9em;
+        width: clamp(24px, 7.5vmin, 46px);
+        height: clamp(18px, 5.5vmin, 36px);
     }
     
     .mobile-nitro {
-        width: 42px;
-        height: 30px;
-        border-radius: 15px;
-        font-size: 0.85em;
+        width: clamp(22px, 6.5vmin, 42px);
+        height: clamp(16px, 4.5vmin, 30px);
     }
     
     .nitro-bar {
-        width: 55px;
-        height: 8px;
+        width: clamp(28px, 8vmin, 55px);
+        height: clamp(4px, 1.2vmin, 8px);
     }
 }
 
@@ -1968,350 +2046,158 @@ kbd {
 }
 
 /* ============ MOBILE LANDSCAPE ============ */
-@media (max-width: 768px) and (orientation: landscape) {
+@media (max-width: 1024px) and (orientation: landscape) {
+    html, body {
+        overflow: hidden;
+        height: 100vh;
+        height: 100dvh;
+    }
+    
+    #gameContainer {
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+    }
+    
     /* -- MENU LANDSCAPE -- */
     .menu-content {
-        padding: 8px 20px;
+        padding: clamp(6px, 3vmin, 16px) clamp(12px, 6vmin, 28px);
+        max-width: clamp(500px, 140vmin, 960px);
         max-height: 100vh;
+        overflow: hidden;
         display: flex;
         flex-direction: column;
         justify-content: center;
     }
     
-    .logo {
-        margin-bottom: 4px;
-    }
-    
+    .logo { margin-bottom: clamp(0px, 2vmin, 6px); }
     .logo-badge {
-        font-size: 0.6em;
-        padding: 2px 8px;
-        margin-bottom: 2px;
+        font-size: clamp(0.55em, 4.8vmin, 1.1em);
+        padding: clamp(2px, 1.2vmin, 6px) clamp(8px, 4vmin, 16px);
+        margin-bottom: 0;
     }
-    
-    .logo h1 {
-        font-size: 1.6em;
-        letter-spacing: 2px;
-    }
-    
-    .logo-line {
-        width: 50px;
-        height: 2px;
-        margin: 4px auto;
-    }
-    
-    .subtitle {
-        font-size: 0.5em;
-        letter-spacing: 3px;
-    }
+    .logo h1 { font-size: clamp(1.4em, 12vmin, 2.8em); letter-spacing: clamp(3px, 2vmin, 8px); }
+    .logo-line { width: clamp(40px, 24vmin, 80px); height: clamp(2px, 1.2vmin, 4px); margin: 2vmin auto; }
+    .subtitle { font-size: clamp(0.4em, 3.6vmin, 0.9em); letter-spacing: clamp(3px, 2vmin, 8px); margin-bottom: 2vmin; }
     
     .menu-buttons {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 4px;
-        margin-bottom: 4px;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: clamp(4px, 2vmin, 8px);
+        margin-bottom: clamp(4px, 2vmin, 8px);
     }
     
     .btn-primary, .btn-secondary {
-        padding: 7px 10px;
-        font-size: 0.6em;
-        letter-spacing: 1px;
+        padding: clamp(6px, 3vmin, 12px) clamp(6px, 2vmin, 12px);
+        font-size: clamp(0.5em, 4vmin, 1em);
+        gap: clamp(4px, 2.4vmin, 10px);
     }
+    .btn-primary .btn-text, .btn-secondary .btn-text { font-size: 0.7em; }
+    .btn-primary .btn-icon, .btn-secondary .btn-icon { font-size: 0.6em; }
+    .controls-hint { display: none; }
     
-    .btn-primary .btn-icon,
-    .btn-secondary .btn-icon {
-        font-size: 0.9em;
-    }
+    .menu h2 { font-size: clamp(1.1em, 9vmin, 2.5em); margin-bottom: clamp(4px, 2.4vmin, 10px); }
+    .setting-item { padding: clamp(4px, 2.4vmin, 10px) clamp(8px, 4.8vmin, 16px); margin-bottom: 2vmin; }
+    .setting-label { font-size: clamp(0.7em, 5.4vmin, 1.5em); }
+    .setting-slider { width: clamp(80px, 48vmin, 160px); height: clamp(4px, 2.4vmin, 8px); }
+    .setting-slider::-webkit-slider-thumb { width: clamp(14px, 9vmin, 28px); height: clamp(14px, 9vmin, 28px); }
+    .toggle-switch { width: clamp(36px, 24vmin, 72px); height: clamp(20px, 13.2vmin, 40px); }
+    .toggle-slider { height: clamp(20px, 13.2vmin, 40px); }
+    .settings-list { margin-bottom: 6px; }
+    .btn-back { padding: clamp(4px, 3vmin, 10px) clamp(14px, 9vmin, 28px); font-size: clamp(0.55em, 4.2vmin, 1.2em); }
     
-    .controls-hint {
-        display: none;
-    }
+    .garage-grid { max-height: clamp(160px, 80vmin, 320px); margin-bottom: 6px; }
+    .garage-car-item { padding: clamp(4px, 3vmin, 10px) clamp(8px, 4.8vmin, 16px); margin: 4px 0; }
+    .garage-car-name { font-size: clamp(0.8em, 6vmin, 1.7em); }
+    .garage-car-stats { gap: clamp(4px, 2.4vmin, 10px); }
+    .coins-display { font-size: clamp(1.1em, 7.8vmin, 2.2em); margin-bottom: 4px; }
+    
+    .mode-cards { gap: clamp(4px, 2.4vmin, 10px); flex-direction: row; flex-wrap: nowrap; }
+    .mode-card { padding: clamp(7px, 4.2vmin, 14px) clamp(8px, 4.8vmin, 16px); flex: 1; }
+    .mode-card-icon { font-size: clamp(1.4em, 9vmin, 2.8em); }
+    .mode-card-title { font-size: clamp(0.7em, 4.8vmin, 1.4em); }
+    .mode-card-desc { font-size: clamp(0.5em, 3.6vmin, 1em); }
+    
+    .upgrade-item { padding: clamp(4px, 3vmin, 10px) clamp(6px, 3.6vmin, 14px); margin-bottom: 4px; }
+    .missions-list { max-height: clamp(160px, 80vmin, 360px); }
+    .mission-item { padding: clamp(4px, 3vmin, 10px) clamp(6px, 3.6vmin, 14px); margin-bottom: 4px; }
+    .leaderboard-list { max-height: clamp(160px, 80vmin, 360px); }
+    .leaderboard-entry { padding: clamp(4px, 3vmin, 10px) clamp(6px, 3.6vmin, 14px); }
     
     /* -- HUD LANDSCAPE -- */
-    .hud-top {
-        padding: 4px 8px;
-        gap: 3px;
-        flex-wrap: wrap;
-    }
+    .hud-top { padding: clamp(4px, 2vmin, 8px) clamp(6px, 3vmin, 12px); gap: 2.5vmin; flex-wrap: nowrap; left: clamp(6px, 3.6vmin, 12px); right: auto; }
+    .hud-panel { padding: 2.5vmin; }
+    .panel-label { font-size: clamp(0.25em, 2.4vmin, 0.55em); }
+    .panel-value { font-size: clamp(0.7em, 5.4vmin, 1.3em); }
+    .panel-value.large { font-size: clamp(0.8em, 6.6vmin, 1.5em); }
+    .hud-coins-panel { padding: 2.5vmin; }
+    .coins-value { font-size: clamp(0.8em, 6vmin, 1.4em); }
     
-    .hud-panel {
-        padding: 2px 6px;
-    }
-    
-    .panel-label {
-        font-size: 0.3em;
-    }
-    
-    .panel-value {
-        font-size: 0.8em;
-    }
-    
-    .panel-value.large {
-        font-size: 1em;
-    }
-    
-    .hud-coins-panel {
-        padding: 3px 8px;
-    }
-    
-    .coins-value {
-        font-size: 1em;
-    }
-    
-    /* Speedo bottom-right compact */
+    /* Speedometer - VISIBLE & BIG */
     .speedo-container {
         position: fixed;
-        bottom: max(8px, env(safe-area-inset-bottom));
-        right: 8px;
-        left: auto;
-        transform: none;
-        flex-direction: row;
-        align-items: center;
-        gap: 5px;
-        background: rgba(0, 0, 0, 0.55);
-        padding: 4px 8px;
-        border-radius: 6px;
-        border: 1px solid rgba(0, 255, 136, 0.12);
-        backdrop-filter: blur(4px);
-    }
-    
-    .speedo-ring {
-        width: 50px;
-        height: 28px;
-    }
-    
-    .speed-number {
-        font-size: 1em;
-    }
-    
-    .speed-unit {
-        font-size: 0.35em;
-    }
-    
-    .gear-rpm-container {
-        flex-direction: column;
-        gap: 1px;
-    }
-    
-    .gear-display {
-        padding: 1px 5px;
-    }
-    
-    .gear-label {
-        font-size: 0.3em;
-    }
-    
-    .gear-number {
-        font-size: 0.9em;
-    }
-    
-    .rpm-label {
-        font-size: 0.3em;
-    }
-    
-    .rpm-bar-bg {
-        width: 30px;
-        height: 3px;
-    }
-    
-    /* Nitro left-bottom compact */
-    .nitro-container {
-        left: 8px;
-        bottom: max(8px, env(safe-area-inset-bottom));
-    }
-    
-    .nitro-header {
-        margin-bottom: 2px;
-    }
-    
-    .nitro-icon {
-        font-size: 0.8em;
-    }
-    
-    .nitro-label {
-        font-size: 0.4em;
-    }
-    
-    .nitro-bar {
-        width: 55px;
-        height: 7px;
-    }
-    
-    .nitro-hint {
-        display: none;
-    }
-    
-    /* Indicators above nitro */
-    .indicators-right {
-        bottom: auto;
-        top: max(5px, env(safe-area-inset-top));
-        right: auto;
+        bottom: clamp(30px, 8vmin, 60px);
         left: 50%;
         transform: translateX(-50%);
-        flex-direction: row;
-        gap: 5px;
+        top: auto; right: auto;
+        flex-direction: column;
+        align-items: center;
+        gap: 1vmin;
+        background: rgba(0, 0, 0, 0.5);
+        padding: clamp(3px, 1.2vmin, 8px) clamp(6px, 2.4vmin, 12px);
+        border-radius: clamp(4px, 1.5vmin, 8px);
+        border: 1px solid rgba(0, 255, 136, 0.12);
+        pointer-events: none;
     }
-    
-    .weather-badge {
-        font-size: 0.5em;
-        min-width: auto;
-        padding: 3px 8px;
+    .speedo-ring {
+        width: clamp(80px, 20vmin, 160px);
+        height: clamp(45px, 11vmin, 88px);
+        display: block;
     }
+    .speed-display { bottom: 4px; position: absolute; left: 50%; transform: translateX(-50%); text-align: center; }
+    .speed-number { font-size: clamp(1em, 4vmin, 2em); }
+    .speed-unit { font-size: clamp(0.3em, 1.2vmin, 0.6em); }
+    .gear-rpm-container { display: none; }
     
-    .status-indicator {
-        font-size: 0.45em;
-        padding: 2px 6px;
-    }
+    .nitro-container { left: clamp(6px, 3.6vmin, 12px); bottom: max(clamp(50px, 21vmin, 84px), calc(clamp(6px, 3.6vmin, 12px) + env(safe-area-inset-bottom))); }
+    .nitro-header { margin-bottom: 1.5vmin; }
+    .nitro-icon { font-size: clamp(0.6em, 3.6vmin, 1em); }
+    .nitro-label { font-size: clamp(0.35em, 2.4vmin, 0.6em); }
+    .nitro-bar { width: clamp(48px, 30vmin, 72px); height: clamp(6px, 3.6vmin, 10px); }
+    .nitro-hint { display: none; }
     
-    /* Mission tracker */
-    .mission-tracker {
-        top: auto;
-        bottom: max(50px, calc(8px + env(safe-area-inset-bottom)));
-        left: 8px;
-        right: auto;
-        max-width: 120px;
-        padding: 6px 10px;
-    }
+    .indicators-right { bottom: auto; top: max(5px, env(safe-area-inset-top)); right: auto; left: auto; flex-direction: row; gap: clamp(4px, 2vmin, 8px); }
+    .weather-badge { font-size: clamp(0.5em, 3.6vmin, 0.85em); min-width: auto; padding: 2vmin clamp(6px, 3.6vmin, 12px); }
+    .status-indicator { font-size: clamp(0.45em, 3.3vmin, 0.8em); padding: 2vmin clamp(4px, 3vmin, 8px); }
     
-    .mission-header {
-        font-size: 0.45em;
-    }
+    .mission-tracker { top: max(clamp(24px, 18vmin, 48px), calc(clamp(4px, 2.4vmin, 6px) + env(safe-area-inset-top))); left: clamp(6px, 3.6vmin, 12px); right: auto; max-width: clamp(110px, 72vmin, 180px); padding: 4px clamp(6px, 3.6vmin, 12px); }
+    .mission-header { font-size: clamp(0.4em, 3vmin, 0.7em); }
+    .mission-info { font-size: clamp(0.5em, 4.2vmin, 0.85em); }
     
-    .mission-info {
-        font-size: 0.65em;
-    }
+    .mobile-left { bottom: max(clamp(6px, 4.8vmin, 12px), env(safe-area-inset-bottom)); left: clamp(6px, 3.6vmin, 12px); gap: clamp(4px, 3vmin, 10px); }
+    .mobile-right { bottom: max(clamp(6px, 4.8vmin, 12px), env(safe-area-inset-bottom)); right: clamp(6px, 3.6vmin, 12px); gap: clamp(4px, 3vmin, 10px); flex-direction: column; }
+    .mobile-right .mobile-nitro { display: flex; width: clamp(40px, 27vmin, 68px); height: clamp(28px, 19.2vmin, 48px); font-size: clamp(0.8em, 6vmin, 1.3em); border-radius: clamp(14px, 9vmin, 24px); }
+    .steer-btn { width: clamp(48px, 33vmin, 80px); height: clamp(48px, 33vmin, 80px); font-size: clamp(0.9em, 6.6vmin, 1.5em); }
+    .pedal { width: clamp(42px, 30vmin, 72px); height: clamp(32px, 22.8vmin, 56px); font-size: clamp(0.9em, 6.6vmin, 1.5em); }
+    .mobile-pedals-row { gap: clamp(4px, 3vmin, 10px); }
+    .mobile-right .mobile-pedals-row { flex-direction: row; }
     
-    /* Mobile controls */
-    .mobile-left {
-        bottom: max(50px, calc(8px + env(safe-area-inset-bottom)));
-        left: 8px;
-        gap: 6px;
-    }
+    .volume-btn { top: max(clamp(4px, 2.4vmin, 6px), env(safe-area-inset-top)); right: clamp(6px, 3.6vmin, 12px); width: clamp(26px, 18vmin, 48px); height: clamp(26px, 18vmin, 48px); font-size: clamp(0.8em, 5.4vmin, 1.3em); }
+    .hud-pause-btn { top: max(clamp(4px, 2.4vmin, 6px), env(safe-area-inset-top)); right: clamp(36px, 24vmin, 68px); width: clamp(26px, 18vmin, 48px); height: clamp(26px, 18vmin, 48px); font-size: clamp(0.8em, 5.4vmin, 1.3em); }
     
-    .mobile-right {
-        bottom: max(8px, env(safe-area-inset-bottom));
-        right: 8px;
-    }
+    .drift-indicator, .combo-indicator { padding: 4px clamp(8px, 4.8vmin, 14px); font-size: clamp(0.55em, 4.2vmin, 1.1em); }
+    .mission-complete-popup { top: 2% !important; padding: 4px clamp(8px, 4.8vmin, 14px) !important; max-width: clamp(100px, 66vmin, 200px) !important; }
+    .mission-complete-icon { font-size: clamp(9px, 5.4vmin, 14px) !important; }
+    .mission-complete-title { font-size: clamp(6px, 3.6vmin, 9px) !important; }
+    .mission-complete-name { font-size: clamp(5px, 3vmin, 8px) !important; }
+    .mission-complete-reward { font-size: clamp(7px, 4.8vmin, 11px) !important; }
     
-    .mobile-right .mobile-nitro {
-        display: none;
-    }
-    
-    .steer-btn {
-        width: 44px;
-        height: 44px;
-        font-size: 0.9em;
-    }
-    
-    .pedal {
-        width: 44px;
-        height: 34px;
-        font-size: 0.85em;
-    }
-    
-    /* Top buttons */
-    .volume-btn {
-        top: max(4px, env(safe-area-inset-top));
-        right: 8px;
-        width: 28px;
-        height: 28px;
-        font-size: 0.8em;
-    }
-    
-    .hud-pause-btn {
-        top: max(4px, env(safe-area-inset-top));
-        right: 40px;
-        width: 28px;
-        height: 28px;
-        font-size: 0.8em;
-    }
-    
-    /* Drift/Combo */
-    .drift-indicator, .combo-indicator {
-        padding: 4px 10px;
-        font-size: 0.7em;
-    }
-    
-    .mission-complete-popup {
-        top: 3% !important;
-        padding: 3px 8px !important;
-        max-width: 120px !important;
-    }
-    
-    .mission-complete-icon { font-size: 8px !important; }
-    .mission-complete-title { font-size: 6px !important; }
-    .mission-complete-name { font-size: 5px !important; }
-    .mission-complete-reward { font-size: 7px !important; }
-    
-    /* Sub-menus landscape */
-    .menu h2 {
-        font-size: 1.3em;
-        margin-bottom: 8px;
-    }
-    
-    .gameover-content {
-        padding: 15px;
-        max-width: 350px;
-    }
-    
-    .gameover-icon {
-        font-size: 2em;
-        margin-bottom: 4px;
-    }
-    
-    .gameover-stats {
-        padding: 10px;
-        margin-bottom: 10px;
-    }
-    
-    .stat-row {
-        padding: 5px;
-    }
-    
-    .stat-label {
-        font-size: 0.7em;
-    }
-    
-    .stat-value {
-        font-size: 1.3em;
-    }
-    
-    .mode-cards {
-        gap: 8px;
-    }
-    
-    .mode-card {
-        padding: 15px 10px;
-    }
-    
-    .mode-card-icon {
-        font-size: 1.8em;
-    }
-    
-    .mode-card-title {
-        font-size: 0.8em;
-    }
-    
-    .garage-car-item {
-        padding: 8px;
-    }
-    
-    .garage-car-stats {
-        gap: 6px;
-    }
-    
-    .upgrade-item {
-        padding: 8px 10px;
-    }
-    
-    .coins-display {
-        font-size: 1.4em;
-        margin-bottom: 10px;
-    }
-    
-    .btn-back {
-        padding: 8px 20px;
-        font-size: 0.7em;
-    }
+    .gameover-content { padding: clamp(10px, 9vmin, 16px); max-width: clamp(300px, 192vmin, 480px); }
+    .gameover-icon { font-size: clamp(1.6em, 12vmin, 2.8em); margin-bottom: 2vmin; }
+    .gameover-stats { padding: clamp(4px, 3vmin, 8px); margin-bottom: clamp(4px, 3vmin, 8px); }
+    .stat-row { padding: 2vmin; }
+    .stat-label { font-size: clamp(0.55em, 4.2vmin, 1em); }
+    .stat-value { font-size: clamp(0.95em, 7.2vmin, 1.6em); }
 }
 
 /* Hide landscape prompt on desktop */

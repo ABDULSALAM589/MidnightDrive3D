@@ -3536,8 +3536,11 @@ function updateLandscapePrompt() {
     const prompt = document.getElementById('landscapePrompt');
     if (!prompt) return;
     
-    if (isMobile && !checkLandscape() && gameRunning) {
+    if (isMobile && !checkLandscape()) {
         prompt.classList.remove('hidden');
+        if (gameRunning && !gamePaused) {
+            pauseGame();
+        }
     } else {
         prompt.classList.add('hidden');
     }
@@ -3701,3 +3704,4 @@ loadUpgrades();
 loadMissions();
 initThreeJS();
 requestAnimationFrame(gameLoop);
+if (isMobile) updateLandscapePrompt();
