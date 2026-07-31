@@ -372,6 +372,7 @@ kbd {
     gap: 8px;
     pointer-events: none;
     z-index: 50;
+    transition: all 0.3s ease;
 }
 
 .speedo-ring {
@@ -1624,24 +1625,67 @@ kbd {
     }
     
     .speedo-container {
+        position: fixed;
         bottom: max(10px, env(safe-area-inset-bottom));
+        right: 10px;
+        left: auto;
+        transform: none;
+        flex-direction: row;
+        align-items: center;
+        gap: 6px;
+        background: rgba(0, 0, 0, 0.6);
+        padding: 6px 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(0, 255, 136, 0.15);
+        backdrop-filter: blur(4px);
     }
     
     .speedo-ring {
-        width: 100px;
-        height: 60px;
+        width: 60px;
+        height: 36px;
+    }
+    
+    .speed-display {
+        bottom: 2px;
     }
     
     .speed-number {
-        font-size: 1.6em;
+        font-size: 1.4em;
+    }
+    
+    .speed-unit {
+        font-size: 0.45em;
     }
     
     .gear-rpm-container {
-        gap: 6px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+    
+    .gear-display {
+        padding: 2px 8px;
+    }
+    
+    .gear-label {
+        font-size: 0.35em;
+    }
+    
+    .gear-number {
+        font-size: 1.2em;
+    }
+    
+    .rpm-container {
+        gap: 4px;
+    }
+    
+    .rpm-label {
+        font-size: 0.35em;
     }
     
     .rpm-bar-bg {
-        width: 45px;
+        width: 40px;
+        height: 5px;
     }
     
     .nitro-container {
@@ -1763,16 +1807,25 @@ kbd {
         font-size: 0.8em;
     }
     
+    .speedo-container {
+        padding: 4px 8px;
+        gap: 4px;
+    }
+    
     .speedo-ring {
-        width: 80px;
-        height: 48px;
+        width: 48px;
+        height: 30px;
     }
     
     .speed-number {
-        font-size: 1.3em;
+        font-size: 1.1em;
     }
     
     .gear-display {
+        display: none;
+    }
+    
+    .rpm-container {
         display: none;
     }
     
@@ -1941,13 +1994,47 @@ kbd {
         font-size: 1.2em;
     }
     
+    .speedo-container {
+        position: fixed;
+        bottom: max(8px, env(safe-area-inset-bottom));
+        right: 8px;
+        left: auto;
+        transform: none;
+        flex-direction: row;
+        align-items: center;
+        gap: 6px;
+        background: rgba(0, 0, 0, 0.6);
+        padding: 5px 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(0, 255, 136, 0.15);
+        backdrop-filter: blur(4px);
+    }
+    
     .speedo-ring {
-        width: 90px;
-        height: 55px;
+        width: 55px;
+        height: 32px;
     }
     
     .speed-number {
-        font-size: 1.5em;
+        font-size: 1.2em;
+    }
+    
+    .gear-rpm-container {
+        flex-direction: column;
+        gap: 2px;
+    }
+    
+    .gear-display {
+        padding: 2px 6px;
+    }
+    
+    .gear-number {
+        font-size: 1em;
+    }
+    
+    .rpm-bar-bg {
+        width: 35px;
+        height: 4px;
     }
     
     .nitro-container {
