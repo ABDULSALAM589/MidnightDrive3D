@@ -1972,28 +1972,97 @@ kbd {
     border-color: #ffcc00;
 }
 
-/* ============ MOBILE RESPONSIVE ============ */
+/* ============ MOBILE LANDSCAPE ============ */
 @media (max-width: 768px) and (orientation: landscape) {
+    /* -- MENU LANDSCAPE -- */
+    .menu-content {
+        padding: 8px 20px;
+        max-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    .logo {
+        margin-bottom: 4px;
+    }
+    
+    .logo-badge {
+        font-size: 0.6em;
+        padding: 2px 8px;
+        margin-bottom: 2px;
+    }
+    
+    .logo h1 {
+        font-size: 1.6em;
+        letter-spacing: 2px;
+    }
+    
+    .logo-line {
+        width: 50px;
+        height: 2px;
+        margin: 4px auto;
+    }
+    
+    .subtitle {
+        font-size: 0.5em;
+        letter-spacing: 3px;
+    }
+    
+    .menu-buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+        margin-bottom: 4px;
+    }
+    
+    .btn-primary, .btn-secondary {
+        padding: 7px 10px;
+        font-size: 0.6em;
+        letter-spacing: 1px;
+    }
+    
+    .btn-primary .btn-icon,
+    .btn-secondary .btn-icon {
+        font-size: 0.9em;
+    }
+    
+    .controls-hint {
+        display: none;
+    }
+    
+    /* -- HUD LANDSCAPE -- */
     .hud-top {
-        padding: 5px 10px;
+        padding: 4px 8px;
+        gap: 3px;
+        flex-wrap: wrap;
     }
     
     .hud-panel {
-        padding: 3px 8px;
+        padding: 2px 6px;
     }
     
     .panel-label {
-        font-size: 0.38em;
+        font-size: 0.3em;
     }
     
     .panel-value {
-        font-size: 1em;
+        font-size: 0.8em;
     }
     
     .panel-value.large {
-        font-size: 1.2em;
+        font-size: 1em;
     }
     
+    .hud-coins-panel {
+        padding: 3px 8px;
+    }
+    
+    .coins-value {
+        font-size: 1em;
+    }
+    
+    /* Speedo bottom-right compact */
     .speedo-container {
         position: fixed;
         bottom: max(8px, env(safe-area-inset-bottom));
@@ -2002,60 +2071,125 @@ kbd {
         transform: none;
         flex-direction: row;
         align-items: center;
-        gap: 6px;
-        background: rgba(0, 0, 0, 0.6);
-        padding: 5px 10px;
-        border-radius: 8px;
-        border: 1px solid rgba(0, 255, 136, 0.15);
+        gap: 5px;
+        background: rgba(0, 0, 0, 0.55);
+        padding: 4px 8px;
+        border-radius: 6px;
+        border: 1px solid rgba(0, 255, 136, 0.12);
         backdrop-filter: blur(4px);
     }
     
     .speedo-ring {
-        width: 55px;
-        height: 32px;
+        width: 50px;
+        height: 28px;
     }
     
     .speed-number {
-        font-size: 1.2em;
+        font-size: 1em;
+    }
+    
+    .speed-unit {
+        font-size: 0.35em;
     }
     
     .gear-rpm-container {
         flex-direction: column;
-        gap: 2px;
+        gap: 1px;
     }
     
     .gear-display {
-        padding: 2px 6px;
+        padding: 1px 5px;
+    }
+    
+    .gear-label {
+        font-size: 0.3em;
     }
     
     .gear-number {
-        font-size: 1em;
+        font-size: 0.9em;
+    }
+    
+    .rpm-label {
+        font-size: 0.3em;
     }
     
     .rpm-bar-bg {
-        width: 35px;
-        height: 4px;
+        width: 30px;
+        height: 3px;
     }
     
+    /* Nitro left-bottom compact */
     .nitro-container {
         left: 8px;
-        bottom: max(50px, env(safe-area-inset-bottom));
-    }
-    
-    .indicators-right {
-        bottom: max(50px, env(safe-area-inset-bottom));
-        right: 8px;
-    }
-    
-    .mission-tracker {
-        right: 8px;
-        bottom: max(100px, calc(50px + env(safe-area-inset-bottom)));
-        max-width: 140px;
-    }
-    
-    .mobile-left {
         bottom: max(8px, env(safe-area-inset-bottom));
+    }
+    
+    .nitro-header {
+        margin-bottom: 2px;
+    }
+    
+    .nitro-icon {
+        font-size: 0.8em;
+    }
+    
+    .nitro-label {
+        font-size: 0.4em;
+    }
+    
+    .nitro-bar {
+        width: 55px;
+        height: 7px;
+    }
+    
+    .nitro-hint {
+        display: none;
+    }
+    
+    /* Indicators above nitro */
+    .indicators-right {
+        bottom: auto;
+        top: max(5px, env(safe-area-inset-top));
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
+        flex-direction: row;
+        gap: 5px;
+    }
+    
+    .weather-badge {
+        font-size: 0.5em;
+        min-width: auto;
+        padding: 3px 8px;
+    }
+    
+    .status-indicator {
+        font-size: 0.45em;
+        padding: 2px 6px;
+    }
+    
+    /* Mission tracker */
+    .mission-tracker {
+        top: auto;
+        bottom: max(50px, calc(8px + env(safe-area-inset-bottom)));
         left: 8px;
+        right: auto;
+        max-width: 120px;
+        padding: 6px 10px;
+    }
+    
+    .mission-header {
+        font-size: 0.45em;
+    }
+    
+    .mission-info {
+        font-size: 0.65em;
+    }
+    
+    /* Mobile controls */
+    .mobile-left {
+        bottom: max(50px, calc(8px + env(safe-area-inset-bottom)));
+        left: 8px;
+        gap: 6px;
     }
     
     .mobile-right {
@@ -2063,24 +2197,125 @@ kbd {
         right: 8px;
     }
     
-    .speedo-container {
-        bottom: max(5px, env(safe-area-inset-bottom));
+    .mobile-right .mobile-nitro {
+        display: none;
     }
     
+    .steer-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1em;
+    }
+    
+    .pedal {
+        width: 60px;
+        height: 38px;
+        font-size: 0.5em;
+    }
+    
+    /* Top buttons */
     .volume-btn {
-        top: max(5px, env(safe-area-inset-top));
+        top: max(4px, env(safe-area-inset-top));
         right: 8px;
-        width: 30px;
-        height: 30px;
-        font-size: 0.9em;
+        width: 28px;
+        height: 28px;
+        font-size: 0.8em;
     }
     
     .hud-pause-btn {
-        top: max(5px, env(safe-area-inset-top));
-        right: 42px;
-        width: 30px;
-        height: 30px;
-        font-size: 0.9em;
+        top: max(4px, env(safe-area-inset-top));
+        right: 40px;
+        width: 28px;
+        height: 28px;
+        font-size: 0.8em;
+    }
+    
+    /* Drift/Combo */
+    .drift-indicator, .combo-indicator {
+        padding: 4px 10px;
+        font-size: 0.7em;
+    }
+    
+    .mission-complete-popup {
+        top: 3% !important;
+        padding: 3px 8px !important;
+        max-width: 120px !important;
+    }
+    
+    .mission-complete-icon { font-size: 8px !important; }
+    .mission-complete-title { font-size: 6px !important; }
+    .mission-complete-name { font-size: 5px !important; }
+    .mission-complete-reward { font-size: 7px !important; }
+    
+    /* Sub-menus landscape */
+    .menu h2 {
+        font-size: 1.3em;
+        margin-bottom: 8px;
+    }
+    
+    .gameover-content {
+        padding: 15px;
+        max-width: 350px;
+    }
+    
+    .gameover-icon {
+        font-size: 2em;
+        margin-bottom: 4px;
+    }
+    
+    .gameover-stats {
+        padding: 10px;
+        margin-bottom: 10px;
+    }
+    
+    .stat-row {
+        padding: 5px;
+    }
+    
+    .stat-label {
+        font-size: 0.7em;
+    }
+    
+    .stat-value {
+        font-size: 1.3em;
+    }
+    
+    .mode-cards {
+        gap: 8px;
+    }
+    
+    .mode-card {
+        padding: 15px 10px;
+    }
+    
+    .mode-card-icon {
+        font-size: 1.8em;
+    }
+    
+    .mode-card-title {
+        font-size: 0.8em;
+    }
+    
+    .garage-car-item {
+        padding: 8px;
+    }
+    
+    .garage-car-stats {
+        gap: 6px;
+    }
+    
+    .upgrade-item {
+        padding: 8px 10px;
+    }
+    
+    .coins-display {
+        font-size: 1.4em;
+        margin-bottom: 10px;
+    }
+    
+    .btn-back {
+        padding: 8px 20px;
+        font-size: 0.7em;
     }
 }
 
