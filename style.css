@@ -59,14 +59,21 @@ body {
     position: relative;
     z-index: 1;
     text-align: center;
-    padding: 40px;
+    padding: 20px 30px;
     max-width: 480px;
     width: 90%;
+    max-height: 100vh;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.menu-content::-webkit-scrollbar {
+    display: none;
 }
 
 /* Logo */
 .logo {
-    margin-bottom: 35px;
+    margin-bottom: 15px;
 }
 
 .logo-badge {
@@ -78,7 +85,7 @@ body {
     font-weight: 900;
     padding: 4px 12px;
     border-radius: 4px;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
     letter-spacing: 2px;
 }
 
@@ -96,7 +103,7 @@ body {
     width: 80px;
     height: 3px;
     background: linear-gradient(90deg, transparent, #00ff88, transparent);
-    margin: 15px auto;
+    margin: 8px auto;
 }
 
 .subtitle {
@@ -110,20 +117,20 @@ body {
 .menu-buttons {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-bottom: 25px;
+    gap: 6px;
+    margin-bottom: 12px;
 }
 
 .btn-primary, .btn-secondary {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    padding: 16px 28px;
+    gap: 10px;
+    padding: 12px 24px;
     border: none;
     border-radius: 6px;
     font-family: 'Orbitron', sans-serif;
-    font-size: 0.95em;
+    font-size: 0.85em;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -171,39 +178,39 @@ body {
 .controls-hint {
     background: rgba(0, 0, 0, 0.4);
     border-radius: 8px;
-    padding: 15px 20px;
+    padding: 10px 15px;
     border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .hint-title {
     font-family: 'Orbitron', sans-serif;
-    font-size: 0.65em;
+    font-size: 0.6em;
     color: #555;
     letter-spacing: 3px;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
 }
 
 .hint-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 5px;
 }
 
 .hint-item {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 4px;
     color: #666;
-    font-size: 0.8em;
+    font-size: 0.7em;
 }
 
 kbd {
     background: rgba(0, 255, 136, 0.15);
-    padding: 2px 8px;
+    padding: 1px 6px;
     border-radius: 3px;
     font-family: 'Orbitron', sans-serif;
-    font-size: 0.85em;
+    font-size: 0.8em;
     color: #00ff88;
     border: 1px solid rgba(0, 255, 136, 0.25);
 }
@@ -1554,8 +1561,16 @@ kbd {
 
 /* ============ RESPONSIVE ============ */
 @media (max-width: 768px) {
+    .menu-content {
+        padding: 15px 20px;
+    }
+    
     .logo h1 {
         font-size: 2.2em;
+    }
+    
+    .logo {
+        margin-bottom: 10px;
     }
     
     .subtitle {
@@ -1565,6 +1580,16 @@ kbd {
     
     .controls-hint {
         display: none;
+    }
+    
+    .menu-buttons {
+        gap: 5px;
+        margin-bottom: 8px;
+    }
+    
+    .btn-primary, .btn-secondary {
+        padding: 10px 20px;
+        font-size: 0.75em;
     }
     
     .hud-top {
