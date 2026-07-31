@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Midnight Drive 3D</title>
+    <meta name="description" content="Midnight Drive - Ultimate 3D racing experience. Drive through the night, dodge traffic, collect coins and upgrades!">
+    <meta name="theme-color" content="#030308">
+    <meta property="og:title" content="Midnight Drive 3D">
+    <meta property="og:description" content="Ultimate 3D night racing experience. Dodge traffic, drift, and race through city & countryside!">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
+    <link rel="stylesheet" href="style.css?v=4">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div id="gameContainer">
+        <div id="gameCanvas"></div>
+        
+        <!-- Main Menu -->
+        <div id="mainMenu" class="menu">
+            <div class="menu-bg"></div>
+            <div class="menu-content">
+                <div class="logo">
+                    <div class="logo-badge">3D</div>
+                    <h1>MIDNIGHT<br>DRIVE</h1>
+                    <div class="logo-line"></div>
+                    <p class="subtitle">ULTIMATE RACING EXPERIENCE</p>
+                </div>
+                <div class="menu-buttons">
+                    <button class="btn-primary" onclick="showModeSelect()">
+                        <span class="btn-icon">▶</span>
+                        <span class="btn-text">START RACE</span>
+                    </button>
+                    <button class="btn-secondary" onclick="showGarage()">
+                        <span class="btn-icon">🚗</span>
+                        <span class="btn-text">CARS</span>
+                    </button>
+                    <button class="btn-secondary" onclick="showUpgrades()">
+                        <span class="btn-icon">🔧</span>
+                        <span class="btn-text">UPGRADES</span>
+                    </button>
+                    <button class="btn-secondary" onclick="showMissions()">
+                        <span class="btn-icon">📋</span>
+                        <span class="btn-text">MISSIONS</span>
+                    </button>
+                    <button class="btn-secondary" onclick="showLeaderboard()">
+                        <span class="btn-icon">🏆</span>
+                        <span class="btn-text">RANKINGS</span>
+                    </button>
+                    <button class="btn-secondary" onclick="showSettings()">
+                        <span class="btn-icon">⚙️</span>
+                        <span class="btn-text">SETTINGS</span>
+                    </button>
+                </div>
+                <div class="controls-hint">
+                    <div class="hint-title">CONTROLS</div>
+                    <div class="hint-grid">
+                        <div class="hint-item"><kbd>W</kbd><kbd>S</kbd><span>Gas / Brake</span></div>
+                        <div class="hint-item"><kbd>A</kbd><kbd>D</kbd><span>Steer</span></div>
+                        <div class="hint-item"><kbd>SPACE</kbd><span>Nitro</span></div>
+                        <div class="hint-item"><kbd>V</kbd><span>Camera</span></div>
+                        <div class="hint-item"><kbd>ESC</kbd><span>Pause</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HUD -->
+        <div id="hud" class="hidden">
+            <!-- Top Buttons -->
+            <button id="hudPauseBtn" class="hud-pause-btn" onclick="pauseGame()">⏸️</button>
+            <button id="volumeBtn" class="volume-btn" onclick="toggleVolume()">🔊</button>
+            <!-- Top Bar -->
+            <div class="hud-top">
+                <div class="hud-panel hud-score-panel">
+                    <div class="panel-label">SCORE</div>
+                    <div id="scoreDisplay" class="panel-value large">0</div>
+                </div>
+                <div class="hud-panel hud-distance-panel">
+                    <div class="panel-label">DISTANCE</div>
+                    <div id="distanceDisplay" class="panel-value">0 m</div>
+                </div>
+                <div class="hud-panel hud-timer-panel hidden" id="timerPanel">
+                    <div class="panel-label">⏱️ TIME</div>
+                    <div id="timerDisplay" class="panel-value timer-value">60</div>
+                </div>
+                <div class="hud-panel hud-coins-panel">
+                    <span class="coin-icon">🪙</span>
+                    <span id="coinsDisplay" class="coins-value">0</span>
+                </div>
+                <div id="driftIndicator" class="drift-indicator hidden">
+                    <span class="drift-icon">🔥</span>
+                    <span id="driftText" class="drift-text">DRIFT x1</span>
+                </div>
+                <div id="comboIndicator" class="combo-indicator hidden">
+                    <span class="combo-icon">⚡</span>
+                    <span id="comboText" class="combo-text">COMBO x2</span>
+                </div>
+            </div>
+
+            <!-- Speedometer - Bottom Center -->
+            <div class="speedo-container">
+                <div class="speedo-ring">
+                    <svg viewBox="0 0 200 120" class="speed-gauge">
+                        <defs>
+                            <linearGradient id="speedGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#00ff88"/>
+                                <stop offset="60%" style="stop-color:#ffff00"/>
+                                <stop offset="100%" style="stop-color:#ff0044"/>
+                            </linearGradient>
+                            <filter id="glow">
+                                <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                                <feMerge>
+                                    <feMergeNode in="coloredBlur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <!-- Background arc -->
+                        <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#222" stroke-width="14" stroke-linecap="round"/>
+                        <!-- Speed arc -->
+                        <path id="speedArc" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#speedGrad)" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 251" filter="url(#glow)"/>
+                        <!-- Tick marks -->
+                        <g stroke="#444" stroke-width="2">
+                            <line x1="25" y1="95" x2="30" y2="90"/>
+                            <line x1="45" y1="60" x2="52" y2="58"/>
+                            <line x1="75" y1="35" x2="80" y2="40"/>
+                            <line x1="100" y1="25" x2="100" y2="32"/>
+                            <line x1="125" y1="35" x2="120" y2="40"/>
+                            <line x1="155" y1="60" x2="148" y2="58"/>
+                            <line x1="175" y1="95" x2="170" y2="90"/>
+                        </g>
+                        <!-- Center dot -->
+                        <circle cx="100" cy="100" r="5" fill="#fff"/>
+                    </svg>
+                    <div class="speed-display">
+                        <span id="speedDisplay" class="speed-number">0</span>
+                        <span class="speed-unit">KM/H</span>
+                    </div>
+                </div>
+                
+                <!-- Gear + RPM -->
+                <div class="gear-rpm-container">
+                    <div class="gear-display">
+                        <span class="gear-label">GEAR</span>
+                        <span id="gearDisplay" class="gear-number">1</span>
+                    </div>
+                    <div class="rpm-container">
+                        <span class="rpm-label">RPM</span>
+                        <div class="rpm-bar-bg">
+                            <div id="rpmBar" class="rpm-bar-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nitro Bar - Left Side -->
+            <div class="nitro-container">
+                <div class="nitro-header">
+                    <span class="nitro-icon">🔥</span>
+                    <span class="nitro-label">NITRO</span>
+                </div>
+                <div class="nitro-bar">
+                    <div id="nitroFill" class="nitro-fill"></div>
+                    <div class="nitro-segments">
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+                <div class="nitro-hint">W + SHIFT</div>
+            </div>
+
+            <!-- Indicators - Right Side -->
+            <div class="indicators-right">
+                <div class="indicator-row">
+                    <div id="weatherIndicator" class="indicator-badge weather-badge">🌙 Clear Night</div>
+                </div>
+                <div class="indicator-row">
+                    <div id="brakeIndicator" class="status-indicator brake-off">BRAKE</div>
+                    <div id="headlightIndicator" class="status-indicator headlight-off">💡</div>
+                </div>
+            </div>
+
+            <!-- Mission Tracker -->
+            <div id="missionTracker" class="mission-tracker hidden">
+                <div class="mission-header">
+                    <span class="mission-header-icon">📋</span>
+                    <span>ACTIVE MISSION</span>
+                </div>
+                <div id="missionProgress" class="mission-info"></div>
+                <div class="mission-bar-bg">
+                    <div id="missionBar" class="mission-bar-fill"></div>
+                </div>
+            </div>
+
+            <!-- Mobile Controls -->
+            <div id="mobileControls" class="mobile-controls hidden">
+                <!-- Left Side - Steering -->
+                <div class="mobile-left">
+                    <div id="leftBtn" class="mobile-btn steer-btn steer-left">◀</div>
+                    <div id="rightBtn" class="mobile-btn steer-btn steer-right">▶</div>
+                </div>
+                <!-- Right Side - Pedals & Nitro -->
+                <div class="mobile-right">
+                    <div class="mobile-pedals-row">
+                        <div id="brakeBtn" class="mobile-btn pedal pedal-brake">BRAKE</div>
+                        <div id="gasBtn" class="mobile-btn pedal pedal-gas">GAS</div>
+                    </div>
+                    <div id="mobileNitroBtn" class="mobile-btn mobile-nitro">🔥 NITRO</div>
+                </div>
+            </div>
+            
+            <!-- Landscape Prompt -->
+            <div id="landscapePrompt" class="landscape-prompt hidden">
+                <div class="landscape-content">
+                    <div class="rotate-icon">📱↻</div>
+                    <p>Please rotate your device to landscape mode</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Menu -->
+        <div id="pauseMenu" class="menu hidden">
+            <div class="menu-bg"></div>
+            <div class="menu-content">
+                <div class="pause-icon">⏸️</div>
+                <h2>PAUSED</h2>
+                <div class="menu-buttons">
+                    <button class="btn-primary" onclick="resumeGame()">
+                        <span class="btn-icon">▶</span>
+                        <span class="btn-text">RESUME</span>
+                    </button>
+                    <button class="btn-secondary" onclick="quitGame()">
+                        <span class="btn-icon">🏠</span>
+                        <span class="btn-text">MAIN MENU</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over -->
+        <div id="gameOverMenu" class="menu hidden">
+            <div class="menu-bg"></div>
+            <div class="menu-content gameover-content">
+                <div class="gameover-header">
+                    <div class="gameover-icon">🚗💥</div>
+                    <h2>WRECKED!</h2>
+                </div>
+                <div id="newRecordBadge" class="new-record hidden">🏆 NEW RECORD!</div>
+                <div class="gameover-stats">
+                    <div class="stat-row">
+                        <span class="stat-label">🏁 TOTAL SCORE</span>
+                        <span id="finalScore" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-row highlight">
+                        <span class="stat-label">👑 HIGH SCORE</span>
+                        <span id="highScore" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-row coins">
+                        <span class="stat-label">🪙 EARNED COINS</span>
+                        <span id="finalCoins" class="stat-value coins-value">+0</span>
+                    </div>
+                </div>
+                <div class="menu-buttons">
+                    <button class="btn-primary btn-glow" onclick="startGame()">
+                        <span class="btn-icon">🔄</span>
+                        <span class="btn-text">RACE AGAIN</span>
+                    </button>
+                    <button class="btn-secondary" onclick="quitGame()">
+                        <span class="btn-icon">🏠</span>
+                        <span class="btn-text">MAIN MENU</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upgrades Menu -->
+        <div id="modeSelectMenu" class="menu hidden">
+            <div class="menu-bg"></div>
+            <div class="menu-content mode-select-content">
+                <h2>🏁 SELECT MODE</h2>
+                <div class="mode-cards">
+                    <div class="mode-card" onclick="startGame()">
+                        <div class="mode-card-icon">♾️</div>
+                        <div class="mode-card-title">ENDLESS</div>
+                        <div class="mode-card-desc">Race till you crash</div>
+                    </div>
+                    <div class="mode-card mode-card-time" onclick="startTimeTrial()">
+                        <div class="mode-card-icon">⏱️</div>
+                        <div class="mode-card-title">TIME TRIAL</div>
+                        <div class="mode-card-desc">60 seconds - Max distance</div>
+                    </div>
+                </div>
+                <button class="btn-back" onclick="hideModeSelect()">← BACK</button>
+            </div>
+        </div>
+
+        <div id="garageMenu" class="menu hidden">
+            <div class="menu-bg"></div>
+            <div class="menu-content">
+                <h2>🚗 SELECT CAR</h2>
+                <div class="coins-display">
+                    <span class="coin-icon">🪙</span>
+                    <span id="garageCoins">0</span>
+                </div>
+                <div id="garageList" class="garage-grid"></div>
+                <button class="btn-back" onclick="hideGarage()">← BACK</button>
+            </div>
+        </div>
+
+        <div id="upgradesMenu" class="menu hidden">
+            <div class="menu-bg"></div>
+            <div class="menu-content">
+                <h2>🔧 GARAGE</h2>
+                <div class="coins-display">
+                    <span class="coin-icon">🪙</span>
+                    <span id="totalCoins">0</span>
+                </div>
+                <div id="upgradesList" class="upgrades-grid"></div>
+                <button class="btn-back" onclick="hideUpgrades()">← BACK</button>
+            </div>
+        </div>
+
+        <!-- Missions Menu -->
+        <div id="missionsMenu" class="menu hidden">
+            <div class="menu-bg"></div>
+            <div class="menu-content">
+                <h2>📋 MISSIONS</h2>
+                <div id="missionsList" class="missions-list"></div>
+                <button class="btn-back" onclick="hideMissions()">← BACK</button>
+            </div>
+        </div>
+
+        <!-- Leaderboard Menu -->
+        <div id="settingsMenu" class="menu hidden">
+            <div class="menu-bg"></div>
+            <div class="menu-content">
+                <h2>⚙️ SETTINGS</h2>
+                <div class="settings-list">
+                    <div class="setting-item">
+                        <span class="setting-label">🎵 Music Volume</span>
+                        <input type="range" id="musicVolume" min="0" max="100" value="50" class="setting-slider" oninput="updateMusicVolume(this.value)">
+                    </div>
+                    <div class="setting-item">
+                        <span class="setting-label">🔊 SFX Volume</span>
+                        <input type="range" id="sfxVolume" min="0" max="100" value="70" class="setting-slider" oninput="updateSFXVolume(this.value)">
+                    </div>
+                    <div class="setting-item">
+                        <span class="setting-label">📱 Gyroscope Steering</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="gyroToggle" onchange="toggleGyroscope(this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <span class="setting-label">🖥️ Show FPS</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="fpsToggle" onchange="toggleFPS(this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <button class="btn-back" onclick="hideSettings()">← BACK</button>
+            </div>
+        </div>
+
+        <div id="leaderboardMenu" class="menu hidden">
+            <div class="menu-bg"></div>
+            <div class="menu-content">
+                <h2>🏆 RANKINGS</h2>
+                <div id="leaderboardList" class="leaderboard-list"></div>
+                <button class="btn-back" onclick="hideLeaderboard()">← BACK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
